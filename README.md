@@ -1,19 +1,23 @@
 # CV-web
 
-Lekka, dwujęzyczna strona typu „wizytówka + skrócone CV” Bartosza Bohdziewicza. Jest przeznaczona przede wszystkim do otwierania z kodu QR na telefonie.
+Lekka strona Bartosza Bohdziewicza, otwierana głównie z kodu QR na wizytówkach.
 
-## Pliki publiczne
+Strona główna to propozycja bezpłatnego masażu dłoni dla znajomych. Pod tym samym adresem wcześniej działało CV. Wizytówki z tym kodem QR są nadal w obiegu, więc **ścieżka strony głównej (`index.html` w katalogu głównym) nie może się zmienić**.
 
-- `index.html` — struktura i polska wersja awaryjna bez JavaScriptu;
-- `style.css` — jasny, responsywny wygląd mobile-first;
-- `script.js` — przełączanie PL/EN oraz zapamiętanie języka w `localStorage`;
-- `README.md` — dokumentacja projektu.
+## Struktura
+
+- `index.html`, `style.css`, `script.js` — strona główna z masażem (tylko po polsku; skrypt obsługuje wyłącznie kopiowanie telefonu i e-maila);
+- `cv/` — dawne, dwujęzyczne CV (PL/EN), zachowane bez zmian treści. Nie ma do niego linku ze strony głównej. Działa pod adresem `…/CV-web/cv/`;
+- tag Git `cv-2026` — wersja repozytorium sprzed zamiany strony głównej.
 
 Strona nie korzysta z frameworków, zależności, zewnętrznych fontów, analityki, cookies ani formularza kontaktowego.
 
-## Uruchomienie lokalne
+## Adresy
 
-Stronę można otworzyć bezpośrednio przez dwukrotne kliknięcie `index.html`. Do pełniejszego sprawdzenia najlepiej uruchomić prosty serwer HTTP w katalogu projektu:
+- strona główna: https://bartmannn.github.io/CV-web/
+- CV: https://bartmannn.github.io/CV-web/cv/
+
+## Uruchomienie lokalne
 
 ```powershell
 python -m http.server 8000
@@ -21,32 +25,12 @@ python -m http.server 8000
 
 Następnie otwórz `http://localhost:8000/` w przeglądarce.
 
-## Edycja treści
+## Publikacja
 
-Polskie teksty są bezpośrednio w `index.html`, dzięki czemu strona pozostaje czytelna bez JavaScriptu. Angielskie odpowiedniki znajdują się w obiekcie `translations.en` w `script.js`.
-
-Przy zmianie treści aktualizuj obie wersje językowe. W szczególności sprawdź datę „dostępny od września 2026”, gdy przestanie być aktualna.
-
-`CV-web-info.txt` i `PLAN_WDROZENIA.md` są lokalnymi materiałami roboczymi i nie mogą trafić do publicznego repozytorium.
-
-## Publikacja przez GitHub Pages
-
-1. Wypchnij repozytorium na GitHub.
-2. Wejdź w `Settings` → `Pages`.
-3. Wybierz publikację z domyślnej gałęzi oraz katalogu głównego (`/root`).
-4. Po publikacji sprawdź adres HTTPS, linki, przełącznik języka i odświeżenie strony.
-5. Dopiero potem wygeneruj i przetestuj kod QR prowadzący do ostatecznego adresu.
-
-Jeżeli dostępne jest osobne repozytorium `Bartmannn.github.io`, da ono krótszy i stabilniejszy adres do kodu QR. W przeciwnym razie użyj adresu strony projektu.
+GitHub Pages publikuje gałąź `main` z katalogu głównego. Każde wypchnięcie na `main` trafia na stronę po około minucie.
 
 ## Prywatność i indeksowanie
 
-Strona ma meta tagi `noindex`, aby nie pojawiała się w wynikach wyszukiwania. Nie jest to mechanizm kontroli dostępu: GitHub Pages pozostaje publiczne dla osób znających adres. Nie dodawaj `robots.txt` z `Disallow: /`, ponieważ wyszukiwarka musi pobrać stronę, aby odczytać `noindex`.
+Obie strony mają meta tagi `noindex`, aby nie pojawiały się w wynikach wyszukiwania. Nie jest to mechanizm kontroli dostępu: GitHub Pages pozostaje publiczne dla osób znających adres. Nie dodawaj `robots.txt` z `Disallow: /`, ponieważ wyszukiwarka musi pobrać stronę, aby odczytać `noindex`.
 
-## Kontrola przed kodem QR
-
-- sprawdź widoki 320, 360, 390, 430, 768 i 1024 px;
-- sprawdź telefon, e-mail, GitHub, wszystkie linki projektów oraz PL/EN;
-- sprawdź czytelność przy jasnym świetle i z powiększeniem tekstu;
-- potwierdź, że nie ma dokładnego adresu, wieku, zdjęcia ani nieustalonych danych osobowych;
-- przetestuj wydruk próbny kodu QR na Androidzie i iPhonie.
+`CV-web-info.txt` i `PLAN_WDROZENIA.md` są lokalnymi materiałami roboczymi i nie mogą trafić do publicznego repozytorium.
