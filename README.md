@@ -2,7 +2,7 @@
 
 Lekka strona Bartosza Bohdziewicza, otwierana głównie z kodu QR na wizytówkach.
 
-Strona główna to propozycja bezpłatnego masażu dłoni dla znajomych. Pod tym samym adresem wcześniej działało CV. Wizytówki z tym kodem QR są nadal w obiegu, więc **ścieżka strony głównej (`index.html` w katalogu głównym) nie może się zmienić**.
+Strona główna to propozycja masażu dłoni dla znajomych (20 zł). Pod tym samym adresem wcześniej działało CV. Wizytówki z tym kodem QR są nadal w obiegu, więc **ścieżka strony głównej (`index.html` w katalogu głównym) nie może się zmienić**.
 
 ## Struktura
 
